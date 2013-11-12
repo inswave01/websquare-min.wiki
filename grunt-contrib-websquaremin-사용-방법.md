@@ -49,3 +49,108 @@ grunt traverse
 
 ## 결과물 확인
 * ./dest 에서 결과물을 확인하다.
+
+## Filtering
+* minify source 디렉토리가 아래와 같은 경우 예입니다.
+```
+$ ls -alR ./src
+total 0
+drwxr-xr-x   4 maninzoo  staff  136 11 12 16:13 .
+drwxr-xr-x  16 maninzoo  staff  544 11 12 17:46 ..
+drwxr-xr-x   3 maninzoo  staff  102 11 11 05:21 a
+drwxr-xr-x   7 maninzoo  staff  238 11 11 14:53 subdir
+
+./src/a:
+total 64
+drwxr-xr-x  3 maninzoo  staff    102 11 11 05:21 .
+drwxr-xr-x  4 maninzoo  staff    136 11 12 16:13 ..
+-rw-r--r--  1 maninzoo  staff  30549 10  3 15:43 treeview_basic_1.xml
+
+./src/subdir:
+total 416
+drwxr-xr-x  7 maninzoo  staff     238 11 11 14:53 .
+drwxr-xr-x  4 maninzoo  staff     136 11 12 16:13 ..
+-rw-r--r--  1 maninzoo  staff      12 11 11 14:24 06.js
+-rw-r--r--  1 maninzoo  staff   23288 11 11 14:54 06.xml
+-rw-r--r--  1 maninzoo  staff  173381 11 11 14:41 CYCO0001.js
+drwxr-xr-x  4 maninzoo  staff     136 11 11 05:29 b
+-rw-r--r--  1 maninzoo  staff    5397  9  2 11:08 edu.css
+
+./src/subdir/b:
+total 80
+drwxr-xr-x  4 maninzoo  staff    136 11 11 05:29 .
+drwxr-xr-x  7 maninzoo  staff    238 11 11 14:53 ..
+-rw-r--r--  1 maninzoo  staff   6172  9  4 21:23 sample.xml
+-rw-r--r--  1 maninzoo  staff  29154  9  6 01:44 zensys.xml
+```
+
+* 필터링을 하지 않은 경우
+```grunt
+traverse: {
+    files: [
+        {expand: true, cwd: 'src/', src: ['**'], dest: 'dest/'}
+    ]
+}
+
+grunt.registerTask('traverse', ['clean:traverse', 'websquaremin:traverse']);
+```
+```node.js
+$ grunt traverse
+Running "clean:traverse" (clean) task
+Cleaning "dest"...OK
+
+Running "websquaremin:traverse" (websquaremin) task
+Created 4 directories, minified 4 xml, minified 2 js, minified 1 css
+
+Done, without errors.
+```
+
+* subdir 디렉토리를 제외할 경우
+```grunt
+traverse_reg: {
+    options: {
+        filter: /\S*subdir\S*/
+    },
+    files: [
+        {expand: true, cwd: 'src/', src: ['**'], dest: 'dest/'}
+    ]
+}
+
+grunt.registerTask('traverse_filter01', ['clean:traverse', 'websquaremin:traverse_reg']);
+```
+```node.js
+$ grunt traverse_filter01
+Running "clean:traverse" (clean) task
+Cleaning "dest"...OK
+
+Running "websquaremin:traverse_reg" (websquaremin) task
+Created 2 directories, minified 1 xml
+
+Done, without errors.
+```
+
+* XML 파일을 제외할 경우
+```grunt
+traverse_func: {
+    options: {
+        filter: function ( source ) {
+                    return source.indexOf('.xml') <= 0;
+                }
+    },
+    files: [
+        {expand: true, cwd: 'src/', src: ['**'], dest: 'dest/'}
+    ]
+}
+
+grunt.registerTask('traverse_filter02', ['clean:traverse', 'websquaremin:traverse_func']);
+```
+```node.js
+$ grunt traverse_filter02
+Running "clean:traverse" (clean) task
+Cleaning "dest"...OK
+
+Running "websquaremin:traverse_func" (websquaremin) task
+Created 4 directories, minified 2 js, minified 1 css
+
+Done, without errors.
+```
