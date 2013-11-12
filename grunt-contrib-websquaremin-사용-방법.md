@@ -84,6 +84,21 @@ drwxr-xr-x  7 maninzoo  staff    238 11 11 14:53 ..
 -rw-r--r--  1 maninzoo  staff  29154  9  6 01:44 zensys.xml
 ```
 
+* 필터에 전달되는 파라미터
+```
+src/
+src/a
+src/a/treeview_basic_1.xml
+src/subdir
+src/subdir/06.js
+src/subdir/06.xml
+src/subdir/CYCO0001.js
+src/subdir/b
+src/subdir/b/sample.xml
+src/subdir/b/zensys.xml
+src/subdir/edu.css
+```
+
 * 필터링을 하지 않은 경우
 ```grunt
 traverse: {
