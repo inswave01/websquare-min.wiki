@@ -182,3 +182,61 @@ Done, without errors.
 ```node.js
 npm update
 ```
+
+## compress 와 mangle
+* 기존 0.4.1 버전 하위에서는 js 를 minify 할 경우 uglify 만 수행하였으나 0.4.2 버전 부터는 기본으로 compress 와 mangle 을 수행한다.
+* compress 는 다양한 optimization 을 통해 코드 사이즈를 줄이는 작업이다.(http://lisperator.net/uglifyjs/compress)
+* mangle 은 로컬 변수와 함수명을 줄이는 작업이다.(http://lisperator.net/uglifyjs/mangle)
+* 아래는 2개의 컴포넌트 이벤트 핸들러 부분을 떼어내어 보여주고 있다.
+```javascript
+// 원본
+treeview3.checkByValue( '010102' , true , true );
+treeview3.checkByValue( '010202' , true , true );
+
+var returnValue = treeview3.getCheckedValues();
+output4.setValue( returnValue );
+```
+* 예를 들어 `traverse` task 를 실행할 경우, compress 와 mangle 을 모두 수행한다.
+```javascript
+// uglify & compress & mangle
+treeview3.checkByValue("010102",!0,!0),treeview3.checkByValue("010202",!0,!0);
+
+var e=treeview3.getCheckedValues();output4.setValue(e)
+```
+* compress 만 수행한 결과이다.
+* task > options target > js 속성 > mangle 에 false`Boolean` 값을 지정하면 수행을 중지시킬 수 있다.
+* compress 도 false 값을 지정하여 중지시킬 수 있다.
+```node.js
+options: {
+    js: {
+        mangle: false
+    }
+}
+```
+```javascript
+// uglify & compress
+treeview3.checkByValue("010102",!0,!0),treeview3.checkByValue("010202",!0,!0);
+
+var returnValue=treeview3.getCheckedValues();output4.setValue(returnValue)
+```
+* compress(http://lisperator.net/uglifyjs/compress) 와 mangle(http://lisperator.net/uglifyjs/mangle) 에 상세 옵션을 줄 수 있다.
+* 아래는 boolean expressions 을 optimize 하지 않고, mangle 에서 변수명 중 `returnValue` 는 제외한 경우이다. 
+* compress 와 mangle 의 값으로 Boolean 과 Object 를 지정할 수 있는데 `false` 가 아닌 경우 모두 정상 동작한다.
+```node.js
+options: {
+    js: {
+        compress: {
+            booleans: false
+        },
+        mangle: {
+            except: ['returnValue']
+        }
+    }
+}
+```
+```javascript
+// uglify & compress & mangle
+treeview3.checkByValue("010102",true,true),treeview3.checkByValue("010202",true,true);
+
+var returnValue=treeview3.getCheckedValues();output4.setValue(returnValue)
+```
