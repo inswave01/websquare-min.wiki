@@ -220,6 +220,7 @@ treeview3.checkByValue("010102",!0,!0),treeview3.checkByValue("010202",!0,!0);
 var returnValue=treeview3.getCheckedValues();output4.setValue(returnValue)
 ```
 * compress(http://lisperator.net/uglifyjs/compress) 와 mangle(http://lisperator.net/uglifyjs/mangle) 에 상세 옵션을 줄 수 있다.
+* compress 옵션 중 side_effects 는 WebSquare 특성 상 `false` 로 고정됩니다.
 * 아래는 boolean expressions 을 optimize 하지 않고, mangle 에서 변수명 중 `returnValue` 는 제외한 경우이다. 
 * compress 와 mangle 의 값으로 Boolean 과 Object 를 지정할 수 있는데 `false` 가 아닌 경우 모두 정상 동작한다.
 ```node.js
