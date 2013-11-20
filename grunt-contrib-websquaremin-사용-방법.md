@@ -206,6 +206,7 @@ var e=treeview3.getCheckedValues();output4.setValue(e)
 * compress 만 수행한 결과이다.
 * task > options target > js 속성 > mangle 에 false`Boolean` 값을 지정하면 수행을 중지시킬 수 있다.
 * compress 도 false 값을 지정하여 중지시킬 수 있다.
+* compress 와 mangle 모두 `false`로 한 경우 0.4.1 버전 이하와 동일한 결과를 얻을 수 있다.
 ```node.js
 options: {
     js: {
