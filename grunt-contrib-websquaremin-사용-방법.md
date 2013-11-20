@@ -22,6 +22,11 @@ npm init
 npm install grunt-contrib-websquaremin
 ```
 
+* 기존 프로젝트에서 실행하는 경우, 이미 존재하는 Gruntfile.js 에 추가될 수 있도록 save 옵션을 지정한다.
+```node.js
+npm install grunt-contrib-websquaremin --save
+```
+
 ## ./node_modules/grunt-contrib-websquaremin 이동
 * 프로젝트 폴더 하위에 생성된 grunt-contrib-websquaremin 로 이동한다.
 * 이후 설명은 이 폴더를 기준으로 한다.
@@ -168,4 +173,12 @@ Running "websquaremin:traverse_func" (websquaremin) task
 Created 4 directories, minified 2 js, minified 1 css
 
 Done, without errors.
+```
+
+## UPDATE
+* 모듈의 상위 버전을 내려받기 위해서 update 명령을 이용한다.
+* 주의점은 명령을 실행시키는 위치가 grunt 실행 위치가 아니라 최초 install 한 곳이여야 한다. 
+* 다시말해 npm install 명령을 실행한 프로젝트 Root 디렉토리에서 실행하여야 한다.
+```node.js
+npm update
 ```
