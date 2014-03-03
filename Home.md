@@ -1,1 +1,1 @@
-Welcome to the grunt-contrib-websquaremin wiki!
+Welcome to the websquare-min wiki!
