@@ -8,17 +8,16 @@ npm install -g grunt-cli
 ```
 
 ## 프로젝트 다운로드 및 압축 해제
-* https://github.com/inswave/grunt-contrib-websquaremin에 접속한다.
-* `Download ZIP` 버튼을 통해 프로젝트를 다운로드한다.
-* zip 파일을 압축 해제한다.
+* https://github.com/inswave/websquare-min에 접속한다.
+* `clone`을 하거나 `Download ZIP` 버튼을 통해 프로젝트를 다운로드한 후 압축 해제한다.
 
 ## 종속적인 모듈 설치
-* 압축 해제한 디렉토리로 이동하여 아래 명령을 실행한다.
+* (압축 해제한) 작업 디렉토리로 이동하여 아래 명령을 실행한다.
 ```node.js
 npm install
 ```
 
-## grunt-contrib-websquaremin 설치 확인
+## websquare-min 설치 확인
 * 다음 명령을 통해 설치가 정상적으로 되었는지 확인한다.
 ```grunt
 grunt test
