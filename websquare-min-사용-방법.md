@@ -8,7 +8,7 @@ npm install -g grunt-cli
 ```
 
 ## 프로젝트 다운로드 및 압축 해제
-* https://github.com/inswave/websquare-min에 접속한다.
+* https://github.com/inswave/websquare-min 에 접속한다.
 * `clone`을 하거나 `Download ZIP` 버튼을 통해 프로젝트를 다운로드한 후 압축 해제한다.
 
 ## 종속적인 모듈 설치
