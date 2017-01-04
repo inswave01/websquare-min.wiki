@@ -48,3 +48,32 @@
   * localPath
     * 리모트 서버에서 가져온 리소스(디렉토리)를 위치시킬 경로
     * 예 : './src'
+* push 설정
+  * host
+    * pull 설정과 동일
+  * port
+    * pull 설정과 동일
+  * username 
+    * pull 설정과 동일
+  * password
+    * pull 설정과 동일
+  * compression
+    * pull 설정과 동일
+  * fileName
+    * 전송할 파일명
+    * 확장자를 제거한 채로 입력
+    * 압축을 하지 않은 경우, **.tar** 로 압축한 경우, **.tar.gz** 으로 확장자가 자동으로 붙음
+    * 예 : 'websquaremin'
+  * remotePath
+    * 작업 후 패키징한 파일을 업로드할 본 서버의 경로
+    * 예 : './Samples_Dest'
+  * localPath
+    * 패키징과 압축을 수행할 로컬 경로(Minify 작업 등의 결과물 위치)
+    * 예 : './dest/Samples'
+  * unpack
+    * remotePath 로 패키징 파일을 업로드 한 후 패키징 해체 여부
+    * 예 : true
+  * removeTarball
+    * remotePath 로 패키징 파일을 업로드 한 후 제거 여부
+    * 리모트 서버에 업로드한 파일을 unpack 한 후 해당 tar(또는 tar.gz) 파일을 제거
+    * 예 : true
