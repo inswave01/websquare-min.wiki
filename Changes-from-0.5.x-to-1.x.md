@@ -36,6 +36,7 @@
     * 예 : 'guest1'
   * password
     * 비밀번호
+    * privateKey 를 이용하는 방법은 **[ssh2](https://github.com/mscdex/ssh2)** Examples 를 참고한다.
     * 예 : 'pass'
   * compression
     * gzip 압축 level
