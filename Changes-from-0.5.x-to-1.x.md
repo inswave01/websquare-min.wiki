@@ -112,3 +112,9 @@ Standard Out
   * - : Standard In. 앞의 tar 스트림을 입력으로 사용합니다.  
   * 6 : 압축 속도. 1-9 까지 입력 가능. 숫자가 작을수록 속도는 빠르고 압축률은 낮다. 숫자가 클수록 반대이다.  
   * c : Standard Out. 이 출력이 ssh 로 접속한 클라이언트에 스트림을 출력한다.
+
+### unpack
+* gzip  
+  * d : decompress. 압축 해제.  
+* tar  
+  * x : extract. 풀어라.  
